@@ -9,10 +9,6 @@
  */
 import { Env, ChatMessage } from "./types";
 
-// Model ID for Workers AI model
-// https://developers.cloudflare.com/workers-ai/models/
-const MODEL_ID = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-
 // Enhanced system prompt for coding and technical knowledge
 const SYSTEM_PROMPT = `You are a highly knowledgeable AI coding assistant with expertise in programming, software development, and technical problem-solving.
 
@@ -88,19 +84,19 @@ async function handleChatRequest(
     }
 
     const response = await env.AI.run(
-      MODEL_ID,
+      env.MODEL_ID,
       {
-      messages,
-      max_tokens: 1024,
-      temperature: 0.7, // Slightly lower temperature for more precise coding responses
+        messages,
+        max_tokens: 1024,
+        temperature: 0.7, // Slightly lower temperature for more precise coding responses
       },
       {
-      returnRawResponse: true,
-      gateway: {
-        id: "829921384c97e0dbbb34430e307d6b52", // AI Gateway ID
-        skipCache: false,      // Set to true to bypass cache
-        cacheTtl: 3600,        // Cache time-to-live in seconds
-      },
+        returnRawResponse: true,
+        gateway: {
+          id: env.AI_GATEWAY_ID,
+          skipCache: false, // Set to true to bypass cache
+          cacheTtl: 3600, // Cache time-to-live in seconds
+        },
       },
     );
 
