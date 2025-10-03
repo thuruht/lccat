@@ -12,6 +12,17 @@ export interface Env {
    * Binding for static assets.
    */
   ASSETS: { fetch: (request: Request) => Promise<Response> };
+
+  /**
+   * Binding for the AI Gateway.
+   */
+  AI_GATEWAY: any;
+
+  /**
+   * Environment variables.
+   */
+  MODEL_ID: string;
+  AI_GATEWAY_ID: string;
 }
 
 /**
